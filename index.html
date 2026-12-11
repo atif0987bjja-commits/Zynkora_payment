@@ -3,387 +3,657 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zynkora Vault — Secure Payment Gateway</title>
+    <title>ZYNKORA VAULT — Official Automated Store</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap');
+        :root {
+            --bg-dark: #070b14;
+            --card-bg: #111827;
+            --border-glow: #00f2fe;
+            --accent-purple: #8b5cf6;
+            --whatsapp-green: #22c55e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
-            background-color: #030712;
-            color: #f8fafc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             min-height: 100vh;
-            padding: 16px;
             overflow-x: hidden;
-            position: relative;
         }
 
-        /* हाई-रियलिस्टिक साइबर बैकग्राउंड इमेज और इफेक्ट्स */
-        .bg-layer {
+        /* 1. Security Check Screen */
+        #security-screen {
             position: fixed;
             inset: 0;
-            z-index: -3;
-            background: 
-                radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.22), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.28), transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.15), transparent 60%),
-                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1600&q=85') center/cover no-repeat;
-            filter: brightness(0.45) contrast(1.25) saturate(1.3);
-            animation: bgPulse 10s ease-in-out infinite alternate;
-        }
-
-        /* एनिमेटेड साइबर ग्रिड ओवरले */
-        .cyber-grid {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background-image: 
-                linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-            background-size: 36px 36px;
-            mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-            pointer-events: none;
-        }
-
-        /* स्कैनलाइन लेजर इफेक्ट */
-        .scanline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, #38bdf8, #22c55e, transparent);
-            opacity: 0.4;
-            z-index: -1;
-            animation: scan 6s linear infinite;
-        }
-
-        @keyframes bgPulse {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.06); }
-        }
-
-        @keyframes scan {
-            0% { top: -5%; }
-            100% { top: 105%; }
-        }
-
-        /* ग्लासमोर्फिज्म 3D कार्ड */
-        .card {
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 20px;
-            padding: 24px 20px;
-            max-width: 400px;
-            width: 100%;
+            background: #05080f;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
-            box-shadow: 
-                0 20px 50px rgba(0, 0, 0, 0.85),
-                0 0 25px rgba(56, 189, 248, 0.2),
-                inset 0 0 15px rgba(56, 189, 248, 0.08);
-            position: relative;
+            padding: 20px;
         }
 
-        .badge-top {
-            display: inline-block;
-            background: linear-gradient(90deg, #0284c7, #10b981);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        .shield-loader {
+            width: 75px;
+            height: 75px;
+            border: 4px solid rgba(0, 242, 254, 0.2);
+            border-top: 4px solid var(--border-glow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
         }
 
-        h2 {
-            font-family: 'Orbitron', sans-serif;
-            margin: 0 0 12px;
-            font-size: 20px;
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .security-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--border-glow);
             letter-spacing: 1px;
-            background: linear-gradient(to right, #ffffff, #38bdf8);
+        }
+
+        .security-sub {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px;
+            display: none;
+        }
+
+        /* Header / Brand */
+        .header {
+            text-align: center;
+            padding: 18px 10px;
+            background: linear-gradient(145deg, #0f172a, #1e1b4b);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--border-glow);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            border: 1px solid rgba(0, 242, 254, 0.4);
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        select {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 10px;
-            background: rgba(2, 6, 23, 0.85);
-            color: #f8fafc;
-            border: 1px solid #38bdf8;
-            margin-bottom: 12px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            outline: none;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.15);
-        }
-
-        .plan-box {
-            background: linear-gradient(135deg, rgba(2, 6, 23, 0.9), rgba(30, 41, 59, 0.8));
-            padding: 10px 14px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            font-weight: 700;
-            font-size: 18px;
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-        }
-
-        /* नियॉन ग्लोइंग QR बॉक्स */
-        .qr-wrapper {
-            position: relative;
-            display: inline-block;
-            padding: 4px;
+        /* Top Quick QR & Timer Box */
+        .top-qr-box {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
             border-radius: 16px;
-            background: linear-gradient(135deg, #38bdf8, #22c55e, #ef4444);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.45);
-            margin: 6px 0 14px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 20px;
         }
 
-        .qr-container {
+        .timer-pill {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .qr-frame {
             background: #ffffff;
             padding: 10px;
-            border-radius: 13px;
+            border-radius: 14px;
+            display: inline-block;
+            border: 3px solid var(--border-glow);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+        }
+
+        .qr-frame img {
+            width: 185px;
+            height: 185px;
             display: block;
         }
 
-        .qr-container img {
-            width: 205px;
-            height: 205px;
+        /* Server / Country Selector */
+        .section-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--border-glow);
+            margin-bottom: 8px;
             display: block;
-            object-fit: contain;
         }
 
-        /* UPI ID और कॉपी बटन */
-        .upi-box {
+        .server-select {
+            width: 100%;
+            padding: 13px 15px;
+            background: #0f172a;
+            color: #fff;
+            border: 1.5px solid #334155;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .server-select:focus {
+            border-color: var(--border-glow);
+        }
+
+        /* Plan Cards */
+        .plan-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .plan-card:hover {
+            border-color: var(--border-glow);
+        }
+
+        .plan-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(2, 6, 23, 0.9);
-            padding: 10px 14px;
+            margin-bottom: 10px;
+        }
+
+        .plan-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .plan-price-tag {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--border-glow);
+        }
+
+        /* Duration Pills */
+        .duration-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .dur-btn {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: var(--text-muted);
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .dur-btn.active {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--border-glow);
+            color: #fff;
+        }
+
+        /* Card Action Buttons */
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-features {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            padding: 11px;
             border-radius: 10px;
-            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-buy {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: #fff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .features-drawer {
+            display: none;
+            background: #0b1120;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            border-left: 3px solid var(--border-glow);
+        }
+
+        .features-drawer ul {
+            padding-left: 18px;
+        }
+
+        .features-drawer li {
+            margin-bottom: 4px;
+        }
+
+        /* Checkout Popup Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-box {
+            background: #0f172a;
+            border: 1.5px solid var(--border-glow);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            background: #1e293b;
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .modal-plan-info {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            padding: 10px;
+            border-radius: 12px;
+            margin: 10px 0 14px;
+        }
+
+        .upi-copy-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1e293b;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 12px 0;
             border: 1px solid #334155;
         }
 
-        .upi-text-group {
-            text-align: left;
-        }
-
-        .upi-label {
-            font-size: 11px;
-            color: #94a3b8;
-            display: block;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .upi-value {
-            font-size: 16px;
+        .upi-id-text {
             font-weight: 700;
-            color: #facc15;
-            letter-spacing: 0.5px;
+            font-size: 0.92rem;
+            color: #f8fafc;
         }
 
-        .copy-btn {
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-            color: white;
+        .btn-copy {
+            background: #2563eb;
+            color: #fff;
             border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.8rem;
             cursor: pointer;
-            font-family: 'Rajdhani', sans-serif;
-            font-weight: 700;
-            font-size: 14px;
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
-            transition: transform 0.15s;
         }
 
-        .copy-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* डायरेक्ट UPI ऐप पेमेंट बटन */
-        .upi-pay-btn {
+        .btn-direct-upi {
             display: block;
-            background: linear-gradient(135deg, #6d28d9, #4f46e5);
-            color: #ffffff;
+            width: 100%;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            color: #fff;
             text-decoration: none;
-            font-weight: 700;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            font-size: 16px;
-            border: 1px solid rgba(167, 139, 250, 0.4);
-            box-shadow: 0 0 18px rgba(109, 40, 217, 0.5);
-        }
-
-        /* WhatsApp स्क्रीनशॉट बटन */
-        .wa-btn {
-            display: block;
-            background: linear-gradient(135deg, #16a34a, #22c55e);
-            color: #022c22;
-            text-decoration: none;
-            font-weight: 800;
             padding: 13px;
-            border-radius: 10px;
-            font-size: 16px;
-            box-shadow: 0 0 20px rgba(34, 197, 94, 0.55);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
         }
 
-        .wa-only-badge {
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid rgba(234, 179, 8, 0.45);
+        .btn-whatsapp {
+            display: block;
+            width: 100%;
+            background: var(--whatsapp-green);
+            color: #fff;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35);
+        }
+
+        .warning-note {
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid rgba(234, 179, 8, 0.4);
             color: #fde047;
-            font-size: 12.5px;
-            padding: 8px 10px;
-            border-radius: 8px;
-            margin-top: 12px;
-            line-height: 1.35;
-        }
-
-        .note {
-            font-size: 12px;
-            color: #94a3b8;
-            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: left;
         }
     </style>
 </head>
 <body>
 
-<div class="bg-layer"></div>
-<div class="cyber-grid"></div>
-<div class="scanline"></div>
+    <!-- 1. Security Verification Screen -->
+    <div id="security-screen">
+        <div class="shield-loader"></div>
+        <div class="security-text">🔒 ZYNKORA SECURITY SHIELD</div>
+        <div class="security-sub">Verifying Encrypted Connection & Anti-Ban Server...</div>
+    </div>
 
-<div class="card">
-    <div class="badge-top">⚡ Instant Automated Checkout</div>
-    <h2>SCAN & PAY VIA UPI</h2>
-    
-    <select id="planSelect" onchange="updateDetails()">
-        <option value="Brazilian X-Spark Panel|99">Brazilian X-Spark Panel — ₹99</option>
-        <option value="Indian Cobra Lite Panel|199" selected>Indian Cobra Lite Panel — ₹199</option>
-        <option value="Shadow Phantom V4 Panel|299">Shadow Phantom V4 Panel — ₹299</option>
-        <option value="Brazilian Viper Pro Panel|449">Brazilian Viper Pro Panel — ₹449</option>
-        <option value="Indian Garuda Turbo Panel|599">Indian Garuda Turbo Panel — ₹599</option>
-        <option value="Cyber Venom X-90 Panel|749">Cyber Venom X-90 Panel — ₹749</option>
-        <option value="Ultra Predator Prime Panel|899">Ultra Predator Prime Panel — ₹899</option>
-        <option value="Brazilian Carnage God Panel|1099">Brazilian Carnage God Panel — ₹1099</option>
-        <option value="Indian Samrat Elite Panel|1299">Indian Samrat Elite Panel — ₹1299</option>
-        <option value="Omega Titanium Ultra Panel|1499">Omega Titanium Ultra Panel — ₹1499</option>
-        <option value="Apex Cyber Overlord Panel|1649">Apex Cyber Overlord Panel — ₹1649</option>
-        <option value="Supreme Brazil-Ind Master|1800">Supreme Brazil-Ind Master — ₹1800</option>
-    </select>
+    <!-- Main Store Container -->
+    <div class="container" id="main-store">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="badge">⚡ INSTANT AUTOMATED CHECKOUT</div>
+            <h1>ZYNKORA VAULT</h1>
+            <p style="color: #94a3b8; font-size: 0.85rem; margin-top: 4px;">Official Global Free Fire Panel Store</p>
+        </div>
 
-    <div class="plan-box" id="displayPlan">Indian Cobra Lite Panel — ₹199</div>
+        <!-- Top QR Code Section -->
+        <div class="top-qr-box">
+            <div class="timer-pill">⏳ Session Expires in: <span id="countdown">05:00</span></div>
+            <br>
+            <div class="qr-frame">
+                <img id="top-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=8193063171@fam&pn=Zynkoravault&cu=INR" alt="Zynkora UPI QR">
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 10px;">
+                ऊपर दिए गए QR से सीधे पेमेंट करें या नीचे अपना देश और प्लान चुनें 👇
+            </p>
+        </div>
 
-    <!-- पब्लिक Google Drive QR कोड -->
-    <div class="qr-wrapper">
-        <div class="qr-container">
-            <img src="https://drive.google.com/thumbnail?id=17BKw9uWzBh62jnF3C0NHj82XNejqje_9&sz=w1000" onerror="this.onerror=null;this.src='qr.png';" alt="Payment QR Code">
+        <!-- Global Free Fire Regions / Servers -->
+        <label class="section-label">🌍 Select Free Fire Region / Server:</label>
+        <select id="server-select" class="server-select">
+            <option value="India (IND)">🇮🇳 India Server (IND)</option>
+            <option value="Brazil (BR)">🇧🇷 Brazil Server (BR)</option>
+            <option value="Indonesia (ID)">🇮🇩 Indonesia Server (ID)</option>
+            <option value="Bangladesh (BD)">🇧🇩 Bangladesh Server (BD)</option>
+            <option value="MENA / Middle East">🇦🇪 MENA / Middle East Server</option>
+            <option value="Thailand (TH)">🇹🇭 Thailand Server (TH)</option>
+            <option value="Singapore (SG)">🇸🇬 Singapore Server (SG)</option>
+            <option value="Europe (EU)">🇪🇺 Europe Server (EU)</option>
+            <option value="North America (NA)">🇺🇸 North America Server (NA)</option>
+            <option value="Pakistan (PK)">🇵🇰 Pakistan Server (PK)</option>
+        </select>
+
+        <!-- Plans List Container -->
+        <label class="section-label">🔥 Select Your Panel & Validity (1 Day to Permanent):</label>
+        <div id="plans-container"></div>
+
+    </div>
+
+    <!-- Checkout Modal (Opens on Buy Click) -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <div class="badge">SCAN & PAY VIA UPI</div>
+            <h3 id="modal-title" style="font-size: 1.2rem; color: #fff;">Plan Name</h3>
+            
+            <div class="modal-plan-info">
+                <div style="font-size: 0.85rem; color: #94a3b8;" id="modal-sub">Server • Validity</div>
+                <div style="font-size: 1.6rem; font-weight: 800; color: #00f2fe;" id="modal-amount">₹99</div>
+            </div>
+
+            <!-- Dynamic QR Code for Selected Plan -->
+            <div class="qr-frame">
+                <img id="modal-qr-img" src="" alt="Payment QR">
+            </div>
+
+            <!-- Copy UPI ID -->
+            <div class="upi-copy-row">
+                <span class="upi-id-text">8193063171@fam</span>
+                <button class="btn-copy" id="copy-btn" onclick="copyUPI()">📋 COPY UPI</button>
+            </div>
+
+            <!-- Direct PhonePe / UPI Intent Button -->
+            <a id="direct-upi-link" href="#" class="btn-direct-upi">
+                📲 Pay Directly via PhonePe / UPI App
+            </a>
+
+            <!-- WhatsApp Chat / Screenshot Button -->
+            <a id="whatsapp-link" href="#" target="_blank" class="btn-whatsapp">
+                ✅ पेमेंट हो गया (WhatsApp पर स्क्रीनशॉट भेजें)
+            </a>
+
+            <!-- Screenshot Instruction Warning -->
+            <div class="warning-note">
+                ⚠️ <b>जरूरी सूचना:</b> पेमेंट करते ही तुरंत <b>स्क्रीनशॉट (Screenshot)</b> खींच लें और ऊपर दिए गए हरे बटन पर क्लिक करके WhatsApp चैट पर भेज दें। (WhatsApp Only: 9411237714)
+            </div>
         </div>
     </div>
 
-    <!-- PhonePe / FamApp UPI ID बॉक्स -->
-    <div class="upi-box">
-        <div class="upi-text-group">
-            <span class="upi-label">UPI ID (PhonePe / GPay / Paytm)</span>
-            <span class="upi-value" id="upiId">8193063171@fam</span>
-        </div>
-        <button class="copy-btn" id="copyBtn" onclick="copyUPI()">📋 COPY</button>
-    </div>
+    <script>
+        const UPI_ID = "8193063171@fam";
+        const MERCHANT_NAME = "Zynkoravault";
+        const WHATSAPP_NUMBER = "919411237714";
 
-    <!-- सीधे UPI ऐप में खोलने का बटन -->
-    <a id="upiIntentLink" class="upi-pay-btn" href="#">
-        📲 Pay Directly via PhonePe / UPI App
-    </a>
-
-    <!-- WhatsApp पर स्क्रीनशॉट भेजने का बटन -->
-    <a id="waLink" class="wa-btn" href="#" target="_blank">
-        ✅ पेमेंट हो गया (WhatsApp पर स्क्रीनशॉट भेजें)
-    </a>
-
-    <div class="wa-only-badge">
-        ⚠️ <strong>Only WhatsApp (9411237714):</strong> इस नंबर पर सामान्य कॉल नहीं लगेंगे। सहायता या पेमेंट कन्फर्मेशन के लिए केवल WhatsApp मैसेज या WhatsApp कॉल करें।
-    </div>
-
-    <div class="note">
-        QR स्कैन करके या ऊपर दिए बटन से पेमेंट करें, फिर हरे बटन पर दबाकर WhatsApp में स्क्रीनशॉट भेज दें।
-    </div>
-</div>
-
-<script>
-    const WHATSAPP_NUMBER = "919411237714";
-    const UPI_ID = "8193063171@fam";
-
-    function updateDetails() {
-        const select = document.getElementById("planSelect");
-        const [planName, amount] = select.value.split("|");
-        
-        document.getElementById("displayPlan").innerText = `${planName} — ₹${amount}`;
-        
-        // 1. डायरेक्ट UPI ऐप लिंक अपडेट करें (PhonePe/GPay/Paytm में अमाउंट अपने आप भर जाएगा)
-        const upiUri = `upi://pay?pa=${UPI_ID}&pn=ZynkoraVault&am=${amount}&cu=INR&tn=${encodeURIComponent(planName)}`;
-        document.getElementById("upiIntentLink").href = upiUri;
-
-        // 2. WhatsApp मैसेज लिंक अपडेट करें
-        const message = `Hello, मैंने *${planName}* (₹${amount}) का पेमेंट UPI (${UPI_ID}) पर कर दिया है। यह रहा मेरा पेमेंट स्क्रीनशॉट:`;
-        const encodedMsg = encodeURIComponent(message);
-        document.getElementById("waLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
-    }
-
-    window.onload = function() {
-        const params = new URLSearchParams(window.location.search);
-        const urlPlan = params.get("plan");
-        const urlAmount = params.get("amount");
-
-        if (urlPlan && urlAmount) {
-            const select = document.getElementById("planSelect");
-            let found = false;
-            for (let i = 0; i < select.options.length; i++) {
-                if (select.options[i].value === `${urlPlan}|${urlAmount}`) {
-                    select.selectedIndex = i;
-                    found = true;
-                    break;
-                }
+        // Plans Data (₹99 se ₹3000 tak, 1 Day se Permanent tak)
+        const plansData = [
+            {
+                name: "Brazilian X-Spark Panel",
+                prices: { "1 Day": 99, "7 Days": 249, "30 Days": 499, "Permanent": 899 },
+                features: ["Smooth Drag Headshot Boost", "Anti-Ban Main ID Safe", "No Lag / 60-120 FPS Support"]
+            },
+            {
+                name: "Indian Cobra Lite Panel",
+                prices: { "1 Day": 149, "7 Days": 349, "30 Days": 699, "Permanent": 1199 },
+                features: ["Auto Aim-Lock Neck/Head", "Low End Device Optimized", "24/7 Server Protection"]
+            },
+            {
+                name: "Shadow Phantom V4 Panel",
+                prices: { "1 Day": 199, "7 Days": 449, "30 Days": 899, "Permanent": 1499 },
+                features: ["Precision Sniper & One-Tap", "Zero Recoil Stabilizer", "Stream Proof Safe Mode"]
+            },
+            {
+                name: "Brazilian Viper Pro Panel",
+                prices: { "1 Day": 249, "7 Days": 599, "30 Days": 1099, "Permanent": 1799 },
+                features: ["85% Headshot Accuracy", "Fast Movement & Gloowall", "Works on All Android & iOS"]
+            },
+            {
+                name: "Cyber Venom X-90 Panel",
+                prices: { "1 Day": 349, "7 Days": 749, "30 Days": 1399, "Permanent": 2199 },
+                features: ["Rank Push Special Edition", "Bypass Security v4.2", "Instant Panel Key Activation"]
+            },
+            {
+                name: "Ultra Predator Prime Panel",
+                prices: { "1 Day": 449, "7 Days": 899, "30 Days": 1649, "Permanent": 2499 },
+                features: ["Tournament Grade Sensitivity", "Full Anti-Blacklist Shield", "VIP WhatsApp Priority Support"]
+            },
+            {
+                name: "Indian Samrat Elite Panel",
+                prices: { "1 Day": 549, "7 Days": 1199, "30 Days": 1999, "Permanent": 2799 },
+                features: ["All Weapons Headshot Matrix", "No Root / No Ban Guarantee", "Lifetime Free Updates Included"]
+            },
+            {
+                name: "Supreme Brazil-Ind Master",
+                prices: { "1 Day": 699, "7 Days": 1499, "30 Days": 2299, "Permanent": 3000 },
+                features: ["Maximum Power Private Build", "Custom Sensitivity Config", "All Global Servers Unlocked"]
             }
-            if (!found) {
-                const customOption = document.createElement("option");
-                customOption.value = `${urlPlan}|${urlAmount}`;
-                customOption.text = `${urlPlan} — ₹${urlAmount}`;
-                customOption.selected = true;
-                select.add(customOption);
-            }
+        ];
+
+        // Track selected validity for each plan (Default: 1 Day)
+        const selectedDurations = plansData.map(() => "1 Day");
+
+        // Security Screen Timer (2.5 Seconds)
+        window.onload = function() {
+            renderPlans();
+            startTimer(300); // 5 minutes
+            setTimeout(() => {
+                document.getElementById("security-screen").style.display = "none";
+                document.getElementById("main-store").style.display = "block";
+            }, 2200);
+        };
+
+        // 5-Minute Countdown Timer
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            const display = document.getElementById('countdown');
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                display.textContent = minutes + ":" + seconds;
+                if (--timer < 0) timer = duration;
+            }, 1000);
         }
-        updateDetails();
-    };
 
-    function copyUPI() {
-        navigator.clipboard.writeText(UPI_ID);
-        const btn = document.getElementById("copyBtn");
-        btn.innerText = "✔ COPIED";
-        btn.style.background = "#16a34a";
-        setTimeout(() => {
-            btn.innerText = "📋 COPY";
-            btn.style.background = "";
-        }, 2000);
-    }
-</script>
+        // Render All Plans
+        function renderPlans() {
+            const container = document.getElementById("plans-container");
+            container.innerHTML = "";
 
+            plansData.forEach((plan, index) => {
+                const currentDur = selectedDurations[index];
+                const currentPrice = plan.prices[currentDur];
+
+                const durationsHTML = Object.keys(plan.prices).map(dur => `
+                    <div class="dur-btn ${dur === currentDur ? 'active' : ''}" 
+                         onclick="selectDuration(${index}, '${dur}')">
+                        ${dur}
+                    </div>
+                `).join("");
+
+                const featuresListHTML = plan.features.map(f => `<li>${f}</li>`).join("");
+
+                const card = document.createElement("div");
+                card.className = "plan-card";
+                card.innerHTML = `
+                    <div class="plan-header">
+                        <div class="plan-title">${plan.name}</div>
+                        <div class="plan-price-tag">₹${currentPrice}</div>
+                    </div>
+                    <div style="font-size: 0.78rem; color: #94a3b8;">Validity चुनें:</div>
+                    <div class="duration-group">${durationsHTML}</div>
+                    <div class="card-actions">
+                        <button class="btn-features" onclick="toggleFeatures(${index})">👁️ View Features</button>
+                        <button class="btn-buy" onclick="openCheckout(${index})">⚡ Buy Now — ₹${currentPrice}</button>
+                    </div>
+                    <div class="features-drawer" id="feat-${index}">
+                        <ul>${featuresListHTML}</ul>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Change Validity & Auto Update Price
+        function selectDuration(planIndex, duration) {
+            selectedDurations[planIndex] = duration;
+            renderPlans();
+        }
+
+        // Toggle Features Drawer
+        function toggleFeatures(index) {
+            const drawer = document.getElementById(`feat-${index}`);
+            drawer.style.display = drawer.style.display === "block" ? "none" : "block";
+        }
+
+        // Open Checkout Modal with Dynamic QR & UPI Link
+        function openCheckout(index) {
+            const plan = plansData[index];
+            const validity = selectedDurations[index];
+            const amount = plan.prices[validity];
+            const server = document.getElementById("server-select").value;
+
+            document.getElementById("modal-title").innerText = plan.name;
+            document.getElementById("modal-sub").innerText = `${server} • ${validity}`;
+            document.getElementById("modal-amount").innerText = `₹${amount}`;
+
+            // Create Exact UPI Payment Link
+            const upiString = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amount}&cu=INR&tn=${encodeURIComponent(plan.name + ' ' + validity)}`;
+            
+            // Update Dynamic QR Image
+            document.getElementById("modal-qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiString)}`;
+
+            // Update Direct PhonePe / UPI Button
+            document.getElementById("direct-upi-link").href = upiString;
+
+            // Update WhatsApp Pre-filled Message
+            const waText = `Hello Zynkora! Maine payment kar diya hai.%0A%0A*Plan:* ${plan.name}%0A*Server:* ${server}%0A*Validity:* ${validity}%0A*Amount Paid:* ₹${amount}%0A%0AMain payment screenshot bhej raha hoon 👇`;
+            document.getElementById("whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+            document.getElementById("checkout-modal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("checkout-modal").style.display = "none";
+        }
+
+        function copyUPI() {
+            navigator.clipboard.writeText(UPI_ID);
+            const btn = document.getElementById("copy-btn");
+            btn.innerText = "✅ COPIED!";
+            setTimeout(() => { btn.innerText = "📋 COPY UPI"; }, 2000);
+        }
+    </script>
 </body>
 </html>
