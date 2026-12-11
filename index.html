@@ -147,30 +147,48 @@
             display: block;
         }
 
-        /* Server / Country Selector */
+        /* Selectors (Server & Device) */
+        .selector-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
         .section-label {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--border-glow);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             display: block;
         }
 
-        .server-select {
+        .custom-select {
             width: 100%;
-            padding: 13px 15px;
+            padding: 12px 14px;
             background: #0f172a;
             color: #fff;
             border: 1.5px solid #334155;
-            border-radius: 12px;
-            font-size: 1rem;
+            border-radius: 11px;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
             outline: none;
         }
 
-        .server-select:focus {
+        .custom-select:last-child {
+            margin-bottom: 0;
+        }
+
+        .custom-select:focus {
             border-color: var(--border-glow);
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
         /* Plan Cards */
@@ -191,43 +209,43 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .plan-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: #fff;
         }
 
         .plan-price-tag {
-            font-size: 1.25rem;
+            font-size: 1.22rem;
             font-weight: 800;
             color: var(--border-glow);
         }
 
-        /* Duration Pills */
+        /* 5 Duration Pills (1d, 7d, 15d, 20d, 30d) */
         .duration-group {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin: 12px 0;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+            margin: 10px 0;
         }
 
         .dur-btn {
             background: #0f172a;
             border: 1px solid #334155;
             color: var(--text-muted);
-            padding: 8px 4px;
+            padding: 8px 2px;
             border-radius: 8px;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
         }
 
         .dur-btn.active {
-            background: rgba(0, 242, 254, 0.15);
+            background: rgba(0, 242, 254, 0.18);
             border-color: var(--border-glow);
             color: #fff;
         }
@@ -247,7 +265,7 @@
             padding: 11px;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             cursor: pointer;
         }
 
@@ -258,7 +276,7 @@
             padding: 11px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
         }
@@ -280,6 +298,105 @@
 
         .features-drawer li {
             margin-bottom: 4px;
+        }
+
+        /* Interactive Mini-Game & Visual Guide Section */
+        .game-guide-section {
+            background: linear-gradient(160deg, #0f172a, #1e1b4b);
+            border: 1.5px solid rgba(168, 85, 247, 0.5);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .thumbnail-banner {
+            background: linear-gradient(135deg, #0284c7, #6d28d9, #be185d);
+            border-radius: 14px;
+            padding: 16px;
+            margin: 12px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .thumb-tag {
+            background: rgba(0, 0, 0, 0.55);
+            color: #38bdf8;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .game-arena {
+            background: #070b14;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .game-steps-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            gap: 6px;
+        }
+
+        .g-node {
+            flex: 1;
+            background: #1e293b;
+            padding: 8px 4px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+        }
+
+        .g-node.done {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #22c55e;
+            color: #4ade80;
+        }
+
+        .g-node.active {
+            background: rgba(0, 242, 254, 0.2);
+            border-color: var(--border-glow);
+            color: #fff;
+            transform: scale(1.03);
+        }
+
+        .game-screen-display {
+            background: #0f172a;
+            border: 1px dashed var(--border-glow);
+            border-radius: 10px;
+            padding: 14px;
+            min-height: 95px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .btn-game-action {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: #fff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
         }
 
         /* Checkout Popup Modal */
@@ -367,7 +484,7 @@
             padding: 13px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             margin-bottom: 10px;
             box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
         }
@@ -381,7 +498,7 @@
             padding: 13px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             margin-bottom: 12px;
             box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35);
         }
@@ -425,28 +542,92 @@
                 <img id="top-qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=8193063171@fam&pn=Zynkoravault&cu=INR" alt="Zynkora UPI QR">
             </div>
             <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 10px;">
-                ऊपर दिए गए QR से सीधे पेमेंट करें या नीचे अपना देश और प्लान चुनें 👇
+                ऊपर दिए गए QR से सीधे पेमेंट करें या नीचे अपना देश, फ़ोन और प्लान चुनें 👇
             </p>
         </div>
 
-        <!-- Global Free Fire Regions / Servers -->
-        <label class="section-label">🌍 Select Free Fire Region / Server:</label>
-        <select id="server-select" class="server-select">
-            <option value="India (IND)">🇮🇳 India Server (IND)</option>
-            <option value="Brazil (BR)">🇧🇷 Brazil Server (BR)</option>
-            <option value="Indonesia (ID)">🇮🇩 Indonesia Server (ID)</option>
-            <option value="Bangladesh (BD)">🇧🇩 Bangladesh Server (BD)</option>
-            <option value="MENA / Middle East">🇦🇪 MENA / Middle East Server</option>
-            <option value="Thailand (TH)">🇹🇭 Thailand Server (TH)</option>
-            <option value="Singapore (SG)">🇸🇬 Singapore Server (SG)</option>
-            <option value="Europe (EU)">🇪🇺 Europe Server (EU)</option>
-            <option value="North America (NA)">🇺🇸 North America Server (NA)</option>
-            <option value="Pakistan (PK)">🇵🇰 Pakistan Server (PK)</option>
-        </select>
+        <!-- Country & Mobile Brand/Model Selector -->
+        <div class="selector-card">
+            <label class="section-label">🌍 1. Select Free Fire Country / Currency:</label>
+            <select id="server-select" class="custom-select" onchange="onCountryChange()">
+                <option value="IND">🇮🇳 India (₹ INR — UPI / PhonePe / FamApp)</option>
+                <option value="BR">🇧🇷 Brazil (R$ BRL — PIX / Global Pay)</option>
+                <option value="ID">🇮🇩 Indonesia (Rp IDR — DANA / QRIS)</option>
+                <option value="BD">🇧🇩 Bangladesh (৳ BDT — bKash / Nagad)</option>
+                <option value="MENA">🇦🇪 MENA / Middle East ($ USD — Global)</option>
+                <option value="TH">🇹🇭 Thailand (฿ THB — PromptPay)</option>
+                <option value="SG">🇸🇬 Singapore (S$ SGD — PayNow)</option>
+                <option value="EU">🇪🇺 Europe (€ EUR — SEPA / Card)</option>
+                <option value="NA">🇺🇸 North America ($ USD — Global)</option>
+                <option value="PK">🇵🇰 Pakistan (Rs PKR — Easypaisa / JazzCash)</option>
+            </select>
+
+            <label class="section-label">📱 2. Select Your Phone Company & Model:</label>
+            <div class="device-grid">
+                <select id="brand-select" class="custom-select" style="margin-bottom: 0;" onchange="updateModels()">
+                    <option value="Vivo">Vivo</option>
+                    <option value="Oppo">Oppo</option>
+                    <option value="Redmi / Xiaomi">Redmi / Xiaomi</option>
+                    <option value="Realme">Realme</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Apple iPhone">Apple iPhone</option>
+                    <option value="OnePlus">OnePlus</option>
+                    <option value="Poco">Poco</option>
+                    <option value="iQOO">iQOO</option>
+                    <option value="Infinix">Infinix</option>
+                    <option value="Tecno">Tecno</option>
+                    <option value="Motorola">Motorola</option>
+                    <option value="Asus ROG">Asus ROG</option>
+                    <option value="Google Pixel">Google Pixel</option>
+                    <option value="Nothing / Other">Nothing / Other</option>
+                </select>
+
+                <select id="model-select" class="custom-select" style="margin-bottom: 0;">
+                    <!-- Models populated via JS -->
+                </select>
+            </div>
+        </div>
 
         <!-- Plans List Container -->
-        <label class="section-label">🔥 Select Your Panel & Validity (1 Day to Permanent):</label>
+        <label class="section-label">🔥 3. Select Budget Panel & Validity (1 Day to 30 Days):</label>
         <div id="plans-container"></div>
+
+        <!-- Bottom Interactive Game & Visual Thumbnail Payment Guide -->
+        <div class="game-guide-section">
+            <div class="badge">🎮 INTERACTIVE PAYMENT & SETUP GUIDE</div>
+            <h3 style="font-size: 1.15rem; color: #fff;">पेमेंट और पैनल सेटअप कैसे करें? (Live Mini-Game)</h3>
+            
+            <!-- Visual Thumbnail Banner -->
+            <div class="thumbnail-banner">
+                <div class="thumb-tag">▶ HOW TO BUY & ACTIVATE IN 60 SECONDS</div>
+                <div style="font-size: 1.25rem; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">
+                    ZYNKORA VIP PANEL SETUP
+                </div>
+                <div style="font-size: 0.8rem; color: #f1f5f9; margin-top: 4px;">
+                    Step 1: Select Plan ➔ Step 2: Scan QR & Pay ➔ Step 3: Send Screenshot on WhatsApp
+                </div>
+            </div>
+
+            <!-- Interactive 4-Step Playable Guide -->
+            <div class="game-arena">
+                <div class="game-steps-bar">
+                    <div class="g-node active" id="g-step-1">1. देश/फ़ोन</div>
+                    <div class="g-node" id="g-step-2">2. प्लान</div>
+                    <div class="g-node" id="g-step-3">3. QR पेमेंट</div>
+                    <div class="g-node" id="g-step-4">4. WhatsApp</div>
+                </div>
+
+                <div class="game-screen-display" id="game-display">
+                    <div style="font-size: 1.5rem; margin-bottom: 4px;">📱🌍</div>
+                    <div style="font-size: 0.9rem; font-weight: 700; color: #00f2fe;">मिशन 1: अपना देश और मोबाइल मॉडल चुनें</div>
+                    <div style="font-size: 0.78rem; color: #cbd5e1; margin-top: 3px;">ऊपर लिस्ट से अपना फ़ोन (जैसे Vivo, Oppo, Redmi) सेलेक्ट करें ताकि पैनल आपके डिवाइस के हिसाब से सेट हो।</div>
+                </div>
+
+                <button class="btn-game-action" id="game-btn" onclick="nextGameStep()">
+                    अगला स्टेप खेलें (Next Step ➔)
+                </button>
+            </div>
+        </div>
 
     </div>
 
@@ -454,12 +635,13 @@
     <div class="modal-overlay" id="checkout-modal">
         <div class="modal-box">
             <button class="close-modal" onclick="closeModal()">✕</button>
-            <div class="badge">SCAN & PAY VIA UPI</div>
-            <h3 id="modal-title" style="font-size: 1.2rem; color: #fff;">Plan Name</h3>
+            <div class="badge" id="modal-pay-badge">SCAN & PAY VIA UPI</div>
+            <h3 id="modal-title" style="font-size: 1.15rem; color: #fff;">Plan Name</h3>
             
             <div class="modal-plan-info">
-                <div style="font-size: 0.85rem; color: #94a3b8;" id="modal-sub">Server • Validity</div>
-                <div style="font-size: 1.6rem; font-weight: 800; color: #00f2fe;" id="modal-amount">₹99</div>
+                <div style="font-size: 0.82rem; color: #cbd5e1;" id="modal-sub">Server • Device • Validity</div>
+                <div style="font-size: 1.55rem; font-weight: 800; color: #00f2fe; margin-top: 3px;" id="modal-amount">₹49</div>
+                <div style="font-size: 0.75rem; color: #94a3b8;" id="modal-inr-note"></div>
             </div>
 
             <!-- Dynamic QR Code for Selected Plan -->
@@ -495,64 +677,126 @@
         const MERCHANT_NAME = "Zynkoravault";
         const WHATSAPP_NUMBER = "919411237714";
 
-        // Plans Data (₹99 se ₹3000 tak, 1 Day se Permanent tak)
+        // Country Currency Rates & Payment Methods (Base: INR)
+        const countryConfig = {
+            "IND":  { name: "India", symbol: "₹", rate: 1, method: "UPI / PhonePe / FamApp" },
+            "BR":   { name: "Brazil", symbol: "R$", rate: 0.068, method: "PIX / Global Pay" },
+            "ID":   { name: "Indonesia", symbol: "Rp ", rate: 190, method: "DANA / QRIS / Global" },
+            "BD":   { name: "Bangladesh", symbol: "৳", rate: 1.42, method: "bKash / Nagad / Global" },
+            "MENA": { name: "MENA / Middle East", symbol: "$", rate: 0.012, method: "Global Card / Crypto / UPI" },
+            "TH":   { name: "Thailand", symbol: "฿", rate: 0.41, method: "PromptPay / Global" },
+            "SG":   { name: "Singapore", symbol: "S$", rate: 0.016, method: "PayNow / Global" },
+            "EU":   { name: "Europe", symbol: "€", rate: 0.011, method: "EUR Card / Global" },
+            "NA":   { name: "North America", symbol: "$", rate: 0.012, method: "USD Card / Global" },
+            "PK":   { name: "Pakistan", symbol: "Rs ", rate: 3.32, method: "Easypaisa / JazzCash / Global" }
+        };
+
+        // Mobile Brands & Models Database
+        const phoneDatabase = {
+            "Vivo": ["All Vivo Models", "Vivo T3 5G / T3x", "Vivo V30 / V40 Pro", "Vivo Y200 / Y28 5G", "Vivo T2x / T2 Pro", "Vivo Y20 / Y21 / Y16", "Vivo X100 / X90 Pro"],
+            "Oppo": ["All Oppo Models", "Oppo A3 5G / A3x", "Oppo Reno 11 / 12 Pro", "Oppo F25 Pro / F27", "Oppo K12x 5G", "Oppo A78 / A59 5G", "Oppo A17 / A54 / F19"],
+            "Redmi / Xiaomi": ["All Redmi / Xiaomi Models", "Redmi 13 5G / 13C", "Redmi Note 13 Pro / Pro+", "Redmi Note 12 / 11 / 10", "Redmi 12 5G / 12C", "Xiaomi 14 / 13 Pro", "Redmi 9A / 9 Power"],
+            "Realme": ["All Realme Models", "Realme 12 Pro / 12 Pro+", "Realme Narzo 70 Pro / 70x", "Realme P1 / P1 Pro 5G", "Realme 11x / 11 Pro", "Realme C67 / C55 / C53", "Realme GT 6T"],
+            "Samsung": ["All Samsung Models", "Galaxy S24 / S23 Ultra", "Galaxy A55 / A35 / A15 5G", "Galaxy M34 / M14 5G", "Galaxy F54 / F15 5G", "Galaxy A12 / A21s / M31"],
+            "Apple iPhone": ["All iPhone Models", "iPhone 16 / 16 Pro Max", "iPhone 15 / 15 Pro Max", "iPhone 14 / 14 Plus", "iPhone 13 / 13 Pro", "iPhone 12 / 11 / XR"],
+            "OnePlus": ["All OnePlus Models", "OnePlus Nord CE 4 / CE 3", "OnePlus 12 / 12R", "OnePlus Nord 4 / Nord 3", "OnePlus 11R / 9R"],
+            "Poco": ["All Poco Models", "Poco X6 Pro / X6 5G", "Poco M6 Pro / M6 5G", "Poco F6 / F5 5G", "Poco C65 / C55 / X3 Pro"],
+            "iQOO": ["All iQOO Models", "iQOO Z9 / Z9x 5G", "iQOO Neo 9 Pro / Neo 7", "iQOO 12 / 11 5G", "iQOO Z7 Pro / Z6"],
+            "Infinix": ["All Infinix Models", "Infinix GT 20 Pro / GT 10", "Infinix Note 40 Pro / 30", "Infinix Hot 40i / Hot 30", "Infinix Smart 8 HD"],
+            "Tecno": ["All Tecno Models", "Tecno Pova 6 Pro / Pova 5", "Tecno Camon 30 / 20 Pro", "Tecno Spark 20 / Go 2024"],
+            "Motorola": ["All Motorola Models", "Moto Edge 50 Fusion / Pro", "Moto G85 / G64 / G54 5G", "Moto G34 5G"],
+            "Asus ROG": ["All Asus ROG Models", "ROG Phone 8 / 8 Pro", "ROG Phone 7 / 6 / 5"],
+            "Google Pixel": ["All Google Pixel Models", "Pixel 9 / 9 Pro", "Pixel 8 / 8a", "Pixel 7 / 7a / 6a"],
+            "Nothing / Other": ["All Android / iOS Devices", "Nothing Phone (2a) / (2)", "Lava Agni 2 / Blaze 5G", "Honor / Sony / LG"]
+        };
+
+        // Updated Affordable Plans Data (1 Day, 7 Days, 15 Days, 20 Days, 30 Days — Old 1-Day Price is now 7-Day Price!)
         const plansData = [
             {
                 name: "Brazilian X-Spark Panel",
-                prices: { "1 Day": 99, "7 Days": 249, "30 Days": 499, "Permanent": 899 },
+                pricesINR: { "1 Day": 49, "7 Days": 99, "15 Days": 179, "20 Days": 229, "30 Days": 299 },
                 features: ["Smooth Drag Headshot Boost", "Anti-Ban Main ID Safe", "No Lag / 60-120 FPS Support"]
             },
             {
                 name: "Indian Cobra Lite Panel",
-                prices: { "1 Day": 149, "7 Days": 349, "30 Days": 699, "Permanent": 1199 },
+                pricesINR: { "1 Day": 69, "7 Days": 149, "15 Days": 249, "20 Days": 319, "30 Days": 399 },
                 features: ["Auto Aim-Lock Neck/Head", "Low End Device Optimized", "24/7 Server Protection"]
             },
             {
                 name: "Shadow Phantom V4 Panel",
-                prices: { "1 Day": 199, "7 Days": 449, "30 Days": 899, "Permanent": 1499 },
+                pricesINR: { "1 Day": 89, "7 Days": 199, "15 Days": 329, "20 Days": 399, "30 Days": 499 },
                 features: ["Precision Sniper & One-Tap", "Zero Recoil Stabilizer", "Stream Proof Safe Mode"]
             },
             {
                 name: "Brazilian Viper Pro Panel",
-                prices: { "1 Day": 249, "7 Days": 599, "30 Days": 1099, "Permanent": 1799 },
+                pricesINR: { "1 Day": 119, "7 Days": 249, "15 Days": 419, "20 Days": 499, "30 Days": 649 },
                 features: ["85% Headshot Accuracy", "Fast Movement & Gloowall", "Works on All Android & iOS"]
             },
             {
                 name: "Cyber Venom X-90 Panel",
-                prices: { "1 Day": 349, "7 Days": 749, "30 Days": 1399, "Permanent": 2199 },
+                pricesINR: { "1 Day": 149, "7 Days": 349, "15 Days": 549, "20 Days": 679, "30 Days": 799 },
                 features: ["Rank Push Special Edition", "Bypass Security v4.2", "Instant Panel Key Activation"]
             },
             {
                 name: "Ultra Predator Prime Panel",
-                prices: { "1 Day": 449, "7 Days": 899, "30 Days": 1649, "Permanent": 2499 },
+                pricesINR: { "1 Day": 199, "7 Days": 449, "15 Days": 699, "20 Days": 849, "30 Days": 999 },
                 features: ["Tournament Grade Sensitivity", "Full Anti-Blacklist Shield", "VIP WhatsApp Priority Support"]
             },
             {
                 name: "Indian Samrat Elite Panel",
-                prices: { "1 Day": 549, "7 Days": 1199, "30 Days": 1999, "Permanent": 2799 },
-                features: ["All Weapons Headshot Matrix", "No Root / No Ban Guarantee", "Lifetime Free Updates Included"]
+                pricesINR: { "1 Day": 249, "7 Days": 549, "15 Days": 849, "20 Days": 1049, "30 Days": 1299 },
+                features: ["All Weapons Headshot Matrix", "No Root / No Ban Guarantee", "Free Weekly OB Updates Included"]
             },
             {
                 name: "Supreme Brazil-Ind Master",
-                prices: { "1 Day": 699, "7 Days": 1499, "30 Days": 2299, "Permanent": 3000 },
-                features: ["Maximum Power Private Build", "Custom Sensitivity Config", "All Global Servers Unlocked"]
+                pricesINR: { "1 Day": 299, "7 Days": 699, "15 Days": 1099, "20 Days": 1349, "30 Days": 1599 },
+                features: ["Maximum Power Private Build", "Custom Device Sensitivity Config", "All Global Servers Unlocked"]
             }
         ];
 
-        // Track selected validity for each plan (Default: 1 Day)
-        const selectedDurations = plansData.map(() => "1 Day");
+        // Default validity set to 7 Days (the new value sweet spot)
+        const selectedDurations = plansData.map(() => "7 Days");
 
-        // Security Screen Timer (2.5 Seconds)
-        window.onload = function() {
+        // Format currency based on selected country
+        function formatLocalPrice(inrAmount) {
+            const code = document.getElementById("server-select").value;
+            const cfg = countryConfig[code];
+            if (code === "IND") {
+                return `₹${inrAmount}`;
+            }
+            const converted = inrAmount * cfg.rate;
+            if (code === "ID" || code === "PK") {
+                return `${cfg.symbol}${Math.round(converted).toLocaleString()}`;
+            }
+            if (code === "BD" || code === "TH") {
+                return `${cfg.symbol}${Math.round(converted)}`;
+            }
+            return `${cfg.symbol}${converted.toFixed(2)}`;
+        }
+
+        // Populate Mobile Models when Brand changes
+        function updateModels() {
+            const brand = document.getElementById("brand-select").value;
+            const modelSelect = document.getElementById("model-select");
+            const models = phoneDatabase[brand] || ["All Models"];
+            modelSelect.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
+        }
+
+        function onCountryChange() {
             renderPlans();
-            startTimer(300); // 5 minutes
+        }
+
+        // Security Screen Timer
+        window.onload = function() {
+            updateModels();
+            renderPlans();
+            startTimer(300);
             setTimeout(() => {
                 document.getElementById("security-screen").style.display = "none";
                 document.getElementById("main-store").style.display = "block";
             }, 2200);
         };
 
-        // 5-Minute Countdown Timer
         function startTimer(duration) {
             let timer = duration, minutes, seconds;
             const display = document.getElementById('countdown');
@@ -566,16 +810,17 @@
             }, 1000);
         }
 
-        // Render All Plans
+        // Render Plans
         function renderPlans() {
             const container = document.getElementById("plans-container");
             container.innerHTML = "";
 
             plansData.forEach((plan, index) => {
                 const currentDur = selectedDurations[index];
-                const currentPrice = plan.prices[currentDur];
+                const inrPrice = plan.pricesINR[currentDur];
+                const displayPrice = formatLocalPrice(inrPrice);
 
-                const durationsHTML = Object.keys(plan.prices).map(dur => `
+                const durationsHTML = Object.keys(plan.pricesINR).map(dur => `
                     <div class="dur-btn ${dur === currentDur ? 'active' : ''}" 
                          onclick="selectDuration(${index}, '${dur}')">
                         ${dur}
@@ -589,13 +834,13 @@
                 card.innerHTML = `
                     <div class="plan-header">
                         <div class="plan-title">${plan.name}</div>
-                        <div class="plan-price-tag">₹${currentPrice}</div>
+                        <div class="plan-price-tag">${displayPrice}</div>
                     </div>
-                    <div style="font-size: 0.78rem; color: #94a3b8;">Validity चुनें:</div>
+                    <div style="font-size: 0.76rem; color: #94a3b8;">Validity चुनें (1 Day से 30 Days):</div>
                     <div class="duration-group">${durationsHTML}</div>
                     <div class="card-actions">
                         <button class="btn-features" onclick="toggleFeatures(${index})">👁️ View Features</button>
-                        <button class="btn-buy" onclick="openCheckout(${index})">⚡ Buy Now — ₹${currentPrice}</button>
+                        <button class="btn-buy" onclick="openCheckout(${index})">⚡ Buy Now — ${displayPrice}</button>
                     </div>
                     <div class="features-drawer" id="feat-${index}">
                         <ul>${featuresListHTML}</ul>
@@ -605,40 +850,46 @@
             });
         }
 
-        // Change Validity & Auto Update Price
         function selectDuration(planIndex, duration) {
             selectedDurations[planIndex] = duration;
             renderPlans();
         }
 
-        // Toggle Features Drawer
         function toggleFeatures(index) {
             const drawer = document.getElementById(`feat-${index}`);
             drawer.style.display = drawer.style.display === "block" ? "none" : "block";
         }
 
-        // Open Checkout Modal with Dynamic QR & UPI Link
+        // Open Checkout Modal
         function openCheckout(index) {
             const plan = plansData[index];
             const validity = selectedDurations[index];
-            const amount = plan.prices[validity];
-            const server = document.getElementById("server-select").value;
+            const inrAmount = plan.pricesINR[validity];
+            const localPrice = formatLocalPrice(inrAmount);
 
+            const countryCode = document.getElementById("server-select").value;
+            const countryInfo = countryConfig[countryCode];
+            const brand = document.getElementById("brand-select").value;
+            const model = document.getElementById("model-select").value;
+
+            document.getElementById("modal-pay-badge").innerText = `PAY VIA ${countryInfo.method.toUpperCase()}`;
             document.getElementById("modal-title").innerText = plan.name;
-            document.getElementById("modal-sub").innerText = `${server} • ${validity}`;
-            document.getElementById("modal-amount").innerText = `₹${amount}`;
+            document.getElementById("modal-sub").innerText = `${countryInfo.name} • ${model} • ${validity}`;
+            document.getElementById("modal-amount").innerText = localPrice;
 
-            // Create Exact UPI Payment Link
-            const upiString = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amount}&cu=INR&tn=${encodeURIComponent(plan.name + ' ' + validity)}`;
-            
-            // Update Dynamic QR Image
+            if (countryCode !== "IND") {
+                document.getElementById("modal-inr-note").innerText = `(Base UPI Amount: ₹${inrAmount} INR)`;
+            } else {
+                document.getElementById("modal-inr-note").innerText = "";
+            }
+
+            // Dynamic UPI QR & Direct App Intent
+            const upiString = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${inrAmount}&cu=INR&tn=${encodeURIComponent(plan.name + ' ' + validity)}`;
             document.getElementById("modal-qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiString)}`;
-
-            // Update Direct PhonePe / UPI Button
             document.getElementById("direct-upi-link").href = upiString;
 
-            // Update WhatsApp Pre-filled Message
-            const waText = `Hello Zynkora! Maine payment kar diya hai.%0A%0A*Plan:* ${plan.name}%0A*Server:* ${server}%0A*Validity:* ${validity}%0A*Amount Paid:* ₹${amount}%0A%0AMain payment screenshot bhej raha hoon 👇`;
+            // WhatsApp Pre-filled Details including Country & Phone Model
+            const waText = `Hello Zynkora! Maine payment kar diya hai.%0A%0A*Plan:* ${plan.name}%0A*Country:* ${countryInfo.name}%0A*Device:* ${brand} (${model})%0A*Validity:* ${validity}%0A*Amount Paid:* ${localPrice} (₹${inrAmount})%0A%0AMain payment screenshot bhej raha hoon 👇`;
             document.getElementById("whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
             document.getElementById("checkout-modal").style.display = "flex";
@@ -653,6 +904,54 @@
             const btn = document.getElementById("copy-btn");
             btn.innerText = "✅ COPIED!";
             setTimeout(() => { btn.innerText = "📋 COPY UPI"; }, 2000);
+        }
+
+        // Interactive Mini-Game Logic
+        let currentGameStep = 1;
+        const gameData = [
+            {
+                icon: "📱🌍",
+                title: "मिशन 1: अपना देश और मोबाइल मॉडल चुनें",
+                desc: "ऊपर लिस्ट से अपना फ़ोन (जैसे Vivo, Oppo, Redmi) सेलेक्ट करें ताकि पैनल आपके डिवाइस के हिसाब से सेट हो।",
+                btn: "मिशन 1 पूरा ➔ अगला स्टेप (2/4)"
+            },
+            {
+                icon: "⚡💎",
+                title: "मिशन 2: अपनी वैलिडिटी (1 से 30 दिन) और प्लान चुनें",
+                desc: "अपनी पसंद के पैनल पर 1 Day, 7 Days, 15 Days, 20 Days या 30 Days दबाएं और 'Buy Now' पर क्लिक करें।",
+                btn: "मिशन 2 पूरा ➔ अगला स्टेप (3/4)"
+            },
+            {
+                icon: "📲💳",
+                title: "मिशन 3: QR स्कैन करें या PhonePe से पेमेंट करें",
+                desc: "पॉप-अप में खुले QR कोड को स्कैन करें या नीले 'Pay Directly' बटन से पेमेंट पूरा करके तुरंत स्क्रीनशॉट ले लें।",
+                btn: "मिशन 3 पूरा ➔ फाइनल स्टेप (4/4)"
+            },
+            {
+                icon: "🏆✅",
+                title: "मिशन कम्प्लीट! WhatsApp पर स्क्रीनशॉट भेजें",
+                desc: "हरे WhatsApp बटन पर क्लिक करें—आपका प्लान और फ़ोन मॉडल अपने आप टाइप हो जाएगा। बस स्क्रीनशॉट भेजें और 2 मिनट में पैनल पाएं!",
+                btn: "🔄 फिर से गाइड देखें (Replay)"
+            }
+        ];
+
+        function nextGameStep() {
+            currentGameStep = currentGameStep >= 4 ? 1 : currentGameStep + 1;
+            const info = gameData[currentGameStep - 1];
+
+            for (let i = 1; i <= 4; i++) {
+                const node = document.getElementById(`g-step-${i}`);
+                node.classList.remove("active", "done");
+                if (i < currentGameStep) node.classList.add("done");
+                if (i === currentGameStep) node.classList.add("active");
+            }
+
+            document.getElementById("game-display").innerHTML = `
+                <div style="font-size: 1.5rem; margin-bottom: 4px;">${info.icon}</div>
+                <div style="font-size: 0.9rem; font-weight: 700; color: #00f2fe;">${info.title}</div>
+                <div style="font-size: 0.78rem; color: #cbd5e1; margin-top: 3px;">${info.desc}</div>
+            `;
+            document.getElementById("game-btn").innerText = info.btn;
         }
     </script>
 </body>
