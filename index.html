@@ -117,7 +117,7 @@
             border-radius: 16px;
             padding: 16px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .timer-pill {
@@ -145,6 +145,65 @@
             width: 185px;
             height: 185px;
             display: block;
+        }
+
+        /* Video Tutorial Box Right Below Top QR */
+        .video-tutorial-card {
+            background: linear-gradient(160deg, #0f172a, #1e1b4b);
+            border: 1.5px solid rgba(0, 242, 254, 0.45);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+        }
+
+        .video-heading {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+
+        .video-subheading {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .video-wrapper {
+            margin: 0 auto;
+            max-width: 270px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--border-glow);
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.3);
+            background: #000;
+        }
+
+        .video-top-strip {
+            background: linear-gradient(90deg, #0284c7, #6d28d9);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .video-aspect {
+            position: relative;
+            width: 100%;
+            padding-top: 177.77%;
+        }
+
+        .video-aspect iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         /* Selectors (Server & Device) */
@@ -300,7 +359,7 @@
             margin-bottom: 4px;
         }
 
-        /* Interactive Mini-Game & Visual Guide Section */
+        /* Interactive Mini-Game Section */
         .game-guide-section {
             background: linear-gradient(160deg, #0f172a, #1e1b4b);
             border: 1.5px solid rgba(168, 85, 247, 0.5);
@@ -310,27 +369,6 @@
             margin-bottom: 20px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .thumbnail-banner {
-            background: linear-gradient(135deg, #0284c7, #6d28d9, #be185d);
-            border-radius: 14px;
-            padding: 16px;
-            margin: 12px 0;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .thumb-tag {
-            background: rgba(0, 0, 0, 0.55);
-            color: #38bdf8;
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 20px;
-            display: inline-block;
-            margin-bottom: 6px;
         }
 
         .game-arena {
@@ -546,6 +584,26 @@
             </p>
         </div>
 
+        <!-- Video Guide Section Right Below Top QR Code -->
+        <div class="video-tutorial-card">
+            <div class="badge">🎥 HOW TO BUY & PAY GUIDE</div>
+            <div class="video-heading">Step-by-Step: पेमेंट कैसे करनी है और पैनल कैसे Buy करना है 👇</div>
+            <div class="video-subheading">
+                नीचे वीडियो में देखें कि प्लान चुनने से लेकर QR पेमेंट और WhatsApp पर स्क्रीनशॉट भेजने तक क्या करना है
+            </div>
+
+            <div class="video-wrapper">
+                <div class="video-top-strip">▶ STEP-BY-STEP PAYMENT & BUY TUTORIAL</div>
+                <div class="video-aspect">
+                    <iframe 
+                        src="https://drive.google.com/file/d/16JSgl4a3jMxZ7TVANOKF-vS3qbYzJ2Fg/preview" 
+                        allow="autoplay; fullscreen" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
         <!-- Country & Mobile Brand/Model Selector -->
         <div class="selector-card">
             <label class="section-label">🌍 1. Select Free Fire Country / Currency:</label>
@@ -592,23 +650,11 @@
         <label class="section-label">🔥 3. Select Budget Panel & Validity (1 Day to 30 Days):</label>
         <div id="plans-container"></div>
 
-        <!-- Bottom Interactive Game & Visual Thumbnail Payment Guide -->
+        <!-- Bottom Interactive Mini-Game Section -->
         <div class="game-guide-section">
-            <div class="badge">🎮 INTERACTIVE PAYMENT & SETUP GUIDE</div>
-            <h3 style="font-size: 1.15rem; color: #fff;">पेमेंट और पैनल सेटअप कैसे करें? (Live Mini-Game)</h3>
-            
-            <!-- Visual Thumbnail Banner -->
-            <div class="thumbnail-banner">
-                <div class="thumb-tag">▶ HOW TO BUY & ACTIVATE IN 60 SECONDS</div>
-                <div style="font-size: 1.25rem; font-weight: 800; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6);">
-                    ZYNKORA VIP PANEL SETUP
-                </div>
-                <div style="font-size: 0.8rem; color: #f1f5f9; margin-top: 4px;">
-                    Step 1: Select Plan ➔ Step 2: Scan QR & Pay ➔ Step 3: Send Screenshot on WhatsApp
-                </div>
-            </div>
+            <div class="badge">🎮 INTERACTIVE PAYMENT & SETUP CHECKLIST</div>
+            <h3 style="font-size: 1.12rem; color: #fff;">ऑर्डर पूरा करने के 4 आसान मिशन (Live Mini-Game)</h3>
 
-            <!-- Interactive 4-Step Playable Guide -->
             <div class="game-arena">
                 <div class="game-steps-bar">
                     <div class="g-node active" id="g-step-1">1. देश/फ़ोन</div>
@@ -710,7 +756,7 @@
             "Nothing / Other": ["All Android / iOS Devices", "Nothing Phone (2a) / (2)", "Lava Agni 2 / Blaze 5G", "Honor / Sony / LG"]
         };
 
-        // Updated Affordable Plans Data (1 Day, 7 Days, 15 Days, 20 Days, 30 Days — Old 1-Day Price is now 7-Day Price!)
+        // Updated Affordable Plans Data (1 Day, 7 Days, 15 Days, 20 Days, 30 Days)
         const plansData = [
             {
                 name: "Brazilian X-Spark Panel",
@@ -754,10 +800,8 @@
             }
         ];
 
-        // Default validity set to 7 Days (the new value sweet spot)
         const selectedDurations = plansData.map(() => "7 Days");
 
-        // Format currency based on selected country
         function formatLocalPrice(inrAmount) {
             const code = document.getElementById("server-select").value;
             const cfg = countryConfig[code];
@@ -774,7 +818,6 @@
             return `${cfg.symbol}${converted.toFixed(2)}`;
         }
 
-        // Populate Mobile Models when Brand changes
         function updateModels() {
             const brand = document.getElementById("brand-select").value;
             const modelSelect = document.getElementById("model-select");
@@ -786,7 +829,6 @@
             renderPlans();
         }
 
-        // Security Screen Timer
         window.onload = function() {
             updateModels();
             renderPlans();
@@ -810,7 +852,6 @@
             }, 1000);
         }
 
-        // Render Plans
         function renderPlans() {
             const container = document.getElementById("plans-container");
             container.innerHTML = "";
@@ -860,7 +901,6 @@
             drawer.style.display = drawer.style.display === "block" ? "none" : "block";
         }
 
-        // Open Checkout Modal
         function openCheckout(index) {
             const plan = plansData[index];
             const validity = selectedDurations[index];
@@ -883,12 +923,10 @@
                 document.getElementById("modal-inr-note").innerText = "";
             }
 
-            // Dynamic UPI QR & Direct App Intent
             const upiString = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${inrAmount}&cu=INR&tn=${encodeURIComponent(plan.name + ' ' + validity)}`;
             document.getElementById("modal-qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiString)}`;
             document.getElementById("direct-upi-link").href = upiString;
 
-            // WhatsApp Pre-filled Details including Country & Phone Model
             const waText = `Hello Zynkora! Maine payment kar diya hai.%0A%0A*Plan:* ${plan.name}%0A*Country:* ${countryInfo.name}%0A*Device:* ${brand} (${model})%0A*Validity:* ${validity}%0A*Amount Paid:* ${localPrice} (₹${inrAmount})%0A%0AMain payment screenshot bhej raha hoon 👇`;
             document.getElementById("whatsapp-link").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 
