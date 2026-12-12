@@ -71,6 +71,106 @@
             margin-top: 8px;
         }
 
+        /* Terms of Service Gate Screen */
+        #tos-screen {
+            position: fixed;
+            inset: 0;
+            background: #05080f;
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .tos-card {
+            background: #0f172a;
+            border: 1.5px solid var(--border-glow);
+            border-radius: 18px;
+            max-width: 440px;
+            width: 100%;
+            padding: 22px 18px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.25);
+            text-align: left;
+        }
+
+        .tos-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--border-glow);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .tos-content {
+            background: #070b14;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .tos-content p {
+            margin-bottom: 8px;
+        }
+
+        .tos-checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: #f8fafc;
+            cursor: pointer;
+        }
+
+        .tos-checkbox-row input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--border-glow);
+            cursor: pointer;
+        }
+
+        .btn-tos-agree {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: #1e293b;
+            color: #64748b;
+            cursor: not-allowed;
+            transition: all 0.25s;
+        }
+
+        .btn-tos-agree.enabled {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        /* Official Website Alert Banner */
+        .official-alert-banner {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1.5px solid #ef4444;
+            color: #fca5a5;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
         /* Main Container */
         .container {
             max-width: 520px;
@@ -562,8 +662,35 @@
         <div class="security-sub">Verifying Encrypted Connection & Anti-Ban Server...</div>
     </div>
 
+    <!-- 2. Terms of Service & Privacy Policy Gate -->
+    <div id="tos-screen">
+        <div class="tos-card">
+            <div class="tos-title">📜 Terms of Service & Privacy Policy</div>
+            <div class="tos-content">
+                <p><b>1. Official Store Policy:</b> यह ZYNKORA VAULT का एकमात्र ऑफिशियल स्टोर है। किसी भी अन्य फर्जी वेबसाइट या अनजान लिंक से पेमेंट न करें।</p>
+                <p><b>2. Payment & Delivery:</b> पेमेंट करने के तुरंत बाद स्क्रीनशॉट हमारे ऑफिशियल WhatsApp नंबर पर भेजना अनिवार्य है। वेरिफिकेशन के बाद आपकी डिजिटल फ़ाइल/की डिलीवर की जाएगी।</p>
+                <p><b>3. Privacy Policy:</b> आपकी डिवाइस और ऑर्डर की जानकारी केवल पैनल कॉन्फ़िगरेशन और सपोर्ट के लिए सुरक्षित रखी जाती है और किसी तीसरे पक्ष के साथ साझा नहीं की जाती।</p>
+                <p><b>4. User Agreement:</b> आगे बढ़ने के लिए नीचे दिए गए बॉक्स पर टिक करके हमारी शर्तों और प्राइवेसी पॉलिसी से सहमति देना अनिवार्य है।</p>
+            </div>
+
+            <label class="tos-checkbox-row" for="tos-checkbox">
+                <input type="checkbox" id="tos-checkbox" onchange="toggleTosButton()">
+                <span>मैं <b>Terms of Service</b> और <b>Privacy Policy</b> से पूरी तरह सहमत हूँ।</span>
+            </label>
+
+            <button id="tos-agree-btn" class="btn-tos-agree" onclick="acceptTos()" disabled>
+                I Agree & Continue ➔
+            </button>
+        </div>
+    </div>
+
     <!-- Main Store Container -->
     <div class="container" id="main-store">
+
+        <!-- Official Website Warning Banner -->
+        <div class="official-alert-banner">
+            ⚠️ यह ऑफिशियल वेबसाइट यही है — इसके अलावा किसी अन्य (Another) फर्जी वेबसाइट पर न जाएं!
+        </div>
         
         <!-- Header -->
         <div class="header">
@@ -596,8 +723,8 @@
                 <div class="video-top-strip">▶ STEP-BY-STEP PAYMENT & BUY TUTORIAL</div>
                 <div class="video-aspect">
                     <iframe 
-                        src="https://drive.google.com/file/d/16JSgl4a3jMxZ7TVANOKF-vS3qbYzJ2Fg/preview" 
-                        allow="autoplay; fullscreen" 
+                        src="https://www.youtube.com/embed/P-XBUudK7L4?rel=0&modestbranding=1" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" 
                         allowfullscreen>
                     </iframe>
                 </div>
@@ -802,6 +929,25 @@
 
         const selectedDurations = plansData.map(() => "7 Days");
 
+        function toggleTosButton() {
+            const checkbox = document.getElementById("tos-checkbox");
+            const btn = document.getElementById("tos-agree-btn");
+            if (checkbox.checked) {
+                btn.disabled = false;
+                btn.classList.add("enabled");
+            } else {
+                btn.disabled = true;
+                btn.classList.remove("enabled");
+            }
+        }
+
+        function acceptTos() {
+            const checkbox = document.getElementById("tos-checkbox");
+            if (!checkbox.checked) return;
+            document.getElementById("tos-screen").style.display = "none";
+            document.getElementById("main-store").style.display = "block";
+        }
+
         function formatLocalPrice(inrAmount) {
             const code = document.getElementById("server-select").value;
             const cfg = countryConfig[code];
@@ -835,7 +981,7 @@
             startTimer(300);
             setTimeout(() => {
                 document.getElementById("security-screen").style.display = "none";
-                document.getElementById("main-store").style.display = "block";
+                document.getElementById("tos-screen").style.display = "flex";
             }, 2200);
         };
 
